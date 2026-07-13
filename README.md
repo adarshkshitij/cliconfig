@@ -9,6 +9,27 @@ It instantly transforms a boring default terminal into a beautiful, highly produ
 - **Tmux** (`.tmux.conf`) - Mouse support enabled for easy scrolling and window management.
 - **Starship** (`starship.toml`) - A blazing fast, customizable, and visually stunning prompt.
 
+## 🏗️ Architecture Flow
+
+Here is how the automated setup works behind the scenes:
+
+```mermaid
+sequenceDiagram
+    participant User
+    participant AWS as Fresh AWS Instance
+    participant GitHub
+    
+    User->>AWS: Runs one-liner curl command
+    AWS->>GitHub: Fetches install.sh script
+    Note over AWS: Script execution begins
+    AWS->>AWS: Installs Zsh, Tmux, Git, Stow
+    AWS->>GitHub: git clone /cliconfig
+    AWS->>AWS: GNU Stow creates symlinks
+    Note over AWS: ~/cliconfig/zsh/.zshrc ➔ ~/.zshrc
+    AWS->>AWS: Changes default shell to Zsh
+    AWS-->>User: Setup Complete!
+```
+
 ---
 
 ## ⚡ One-Command Installation (Recommended)
