@@ -26,7 +26,7 @@ curl -sS https://starship.rs/install.sh | sh
 
 1. **Clone the repository:**
    ```bash
-   git clone https://github.com/YOUR_GITHUB_USERNAME/cliconfig.git ~/cliconfig
+   git clone https://github.com/adarshkshitij/cliconfig.git ~/cliconfig
    ```
    *(Make sure to change `YOUR_GITHUB_USERNAME` to your actual GitHub username)*
 

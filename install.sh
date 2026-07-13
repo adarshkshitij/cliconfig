@@ -12,7 +12,7 @@ echo "Installing Starship..."
 curl -sS https://starship.rs/install.sh | sh -s -- -y
 
 # 3. Clone the dotfiles repository if it doesn't exist
-REPO_URL="https://github.com/YOUR_GITHUB_USERNAME/cliconfig.git"
+REPO_URL="https://github.com/adarshkshitij/cliconfig.git"
 TARGET_DIR="$HOME/cliconfig"
 
 if [ ! -d "$TARGET_DIR" ]; then
