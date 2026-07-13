@@ -1,52 +1,60 @@
-# My CLI Configs
+# Minimal CLI Configs 🚀
 
-A minimal, terminal-only dotfiles repository optimized for headless servers (like AWS instances). It uses [GNU Stow](https://www.gnu.org/software/stow/) to manage symlinks.
+A lightning-fast, minimal, terminal-only dotfiles repository optimized for headless servers like **AWS EC2, DigitalOcean Droplets, or any Ubuntu/Debian instance**.
 
-Included configurations:
-- **Zsh** (`.zshrc`)
-- **Tmux** (`.tmux.conf`)
-- **Starship Prompt** (`starship.toml`)
+It instantly transforms a boring default terminal into a beautiful, highly productive environment using **Zsh, Tmux, and Starship Prompt**, managed effortlessly by [GNU Stow](https://www.gnu.org/software/stow/).
 
-## Prerequisites
+## 📦 What's Included?
+- **Zsh** (`.zshrc`) - Configured with essential plugins and aliases.
+- **Tmux** (`.tmux.conf`) - Mouse support enabled for easy scrolling and window management.
+- **Starship** (`starship.toml`) - A blazing fast, customizable, and visually stunning prompt.
 
-Before installing, make sure you have the required packages installed on your system.
+---
 
-For **Ubuntu/Debian**:
+## ⚡ One-Command Installation (Recommended)
+
+The easiest way to set up your environment on a fresh server. This script will automatically update packages, install Zsh/Tmux/Stow, install Starship, clone this repository, and apply the configurations.
+
+Copy and paste this single command into your terminal:
+
+```bash
+bash -c "$(curl -fsSL https://raw.githubusercontent.com/adarshkshitij/cliconfig/main/install.sh)"
+```
+
+> **Note:** Once the installation is complete, close the terminal and log back in (or start a new SSH session) for the Zsh shell and Starship prompt to fully activate.
+
+---
+
+## 🛠️ Manual Installation
+
+If you prefer to see exactly what is happening or want to install it manually step-by-step:
+
+### 1. Prerequisites
+Ensure you have the required packages installed:
 ```bash
 sudo apt update
 sudo apt install -y git stow zsh tmux curl
 ```
-
-Install **Starship**:
+Install Starship manually:
 ```bash
 curl -sS https://starship.rs/install.sh | sh
 ```
 
-## Installation
-
-1. **Clone the repository:**
-   ```bash
-   git clone https://github.com/adarshkshitij/cliconfig.git ~/cliconfig
-   ```
-   *(Make sure to change `YOUR_GITHUB_USERNAME` to your actual GitHub username)*
-
-2. **Navigate to the directory:**
-   ```bash
-   cd ~/cliconfig
-   ```
-
-3. **Use Stow to create symlinks:**
-   Run the following commands to link the configurations to your home directory:
-   ```bash
-   stow zsh
-   stow tmux
-   stow starship
-   ```
-
-## Final Steps
-
-Change your default shell to Zsh so it loads automatically when you log in:
+### 2. Clone & Stow
+Clone this repository to your home directory and use GNU Stow to create the symlinks:
 ```bash
-chsh -s $(which zsh)
+git clone https://github.com/adarshkshitij/cliconfig.git ~/cliconfig
+cd ~/cliconfig
+
+# Link configurations
+stow zsh
+stow tmux
+stow starship
 ```
-Log out and log back in, and your beautiful terminal environment will be ready!
+
+### 3. Set Default Shell
+Finally, set Zsh as your default shell:
+```bash
+sudo chsh -s $(which zsh) $USER
+```
+Restart your terminal session to see the magic! ✨
