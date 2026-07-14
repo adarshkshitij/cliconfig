@@ -1,6 +1,6 @@
 # Minimal CLI Configs 🚀
 
-A lightning-fast, minimal, terminal-only dotfiles repository optimized for headless servers like **AWS EC2, DigitalOcean Droplets, or any Ubuntu/Debian instance**.
+A lightning-fast, minimal, terminal-only dotfiles repository optimized for headless servers and local environments like **AWS EC2, WSL (Windows Subsystem for Linux), DigitalOcean Droplets, or any Ubuntu/Debian instance**.
 
 It instantly transforms a boring default terminal into a beautiful, highly productive environment using **Zsh, Tmux, and Starship Prompt**, managed effortlessly by [GNU Stow](https://www.gnu.org/software/stow/).
 
